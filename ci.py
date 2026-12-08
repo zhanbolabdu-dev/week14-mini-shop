@@ -7,7 +7,9 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-APP_FILES = ('shop.py', 'server.py')
+from qa import QA_ASSETS
+
+APP_FILES = ('shop.py', 'server.py', 'qa.py')
 
 
 def run_stage(name, args, log, env):
@@ -44,7 +46,7 @@ def main():
     stages = {
         'build': run_stage('Build', ['-m', 'compileall', '-q', *APP_FILES], reports / 'build.log', env),
         'tests': run_stage('Tests and coverage', [
-            '-m', 'pytest', '-v', '--cov=shop', '--cov=server', '--cov-report=term-missing',
+            '-m', 'pytest', '-v', '--cov=shop', '--cov=server', '--cov=qa', '--cov-report=term-missing',
             '--cov-fail-under=90', f'--cov-report=xml:{reports / "coverage.xml"}',
             f'--junitxml={reports / "junit.xml"}',
         ], reports / 'pytest.log', env),
@@ -59,7 +61,7 @@ def main():
     print(f'\nQuality Gate: {"PASSED" if passed else "FAILED"}', flush=True)
     if passed:
         with ZipFile(reports / 'release.zip', 'w', ZIP_DEFLATED) as release:
-            for path in APP_FILES:
+            for path in (*APP_FILES, *QA_ASSETS):
                 release.write(path)
         print('Deploy: release.zip created', flush=True)
     summary = {'demo_fail': args.demo_fail, 'stage_exit_codes': stages, 'quality_gate_passed': passed}

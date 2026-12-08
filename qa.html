@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Работа №15 | Mini Shop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7fa; color: #182737; font: 16px/1.55 system-ui, sans-serif; }
+    main { width: min(900px, 100%); margin: auto; padding: 28px 20px 48px; }
+    a { color: #184e78; text-underline-offset: 4px; }
+    h1 { font-size: clamp(1.85rem, 7vw, 3rem); line-height: 1.1; margin: 22px 0 8px; }
+    h2 { font-size: 1.25rem; margin: 0 0 10px; }
+    p { margin: 0 0 12px; }
+    .muted { color: #495f73; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin: 24px 0 16px; }
+    .metrics div, section { background: #fff; border: 1px solid #dbe4ec; border-radius: 12px; padding: 18px; }
+    dt { color: #3c5468; font-size: .9rem; }
+    dd { color: #173f5f; font-weight: 700; font-size: 1.6rem; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+    section { margin-top: 16px; }
+    section p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    td, th { padding: 9px 8px; border-bottom: 1px solid #dbe4ec; vertical-align: top; }
+    thead { background: #edf3f8; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    td:last-child { color: #2d546d; }
+    @media (max-width: 450px) { main { padding-inline: 12px; } section { padding: 12px; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Навигация"><a href="/">← В магазин</a></nav>
+  <header>
+    <h1>Работа №15</h1>
+    <p class="muted">Комплексное тестирование Mini Shop. Контрольный прогон от $date.</p>
+  </header>
+  <dl class="metrics">
+    <div><dt>Тесты прошли</dt><dd id="tests-passed">$passed из $total</dd></div>
+    <div><dt>Ошибки тестов</dt><dd>$failed</dd></div>
+    <div><dt>Покрытие строк</dt><dd id="coverage">$coverage</dd></div>
+    <div><dt>Задержка p95</dt><dd>$p95 мс</dd></div>
+  </dl>
+  <section>
+    <h2>Решение о выпуске</h2>
+    <p>Quality Gate $gate. Статический анализ выявил $analysis_issues замечаний.</p>
+    <p>Каталог обработал $requests запросов в $workers потока. Ошибок запросов — $request_errors.</p>
+    <p class="muted">Остаточные риски — совместимость с другими браузерами и длительная нагрузка.</p>
+  </section>
+  <section>
+    <h2>Исправленный дефект</h2>
+    <p><strong>DEF-01 · Низкая серьёзность</strong></p>
+    <p>При поиске без совпадений оставался пустой список. Теперь магазин показывает «Тауар табылмады.». Исправление подтверждено тестом №18.</p>
+  </section>
+  <section>
+    <h2>Результаты тест-кейсов</h2>
+    <table id="test-results" aria-label="Результаты тест-кейсов">
+      <thead><tr><th scope="col">№</th><th scope="col">Проверка</th><th scope="col">Результат</th></tr></thead>
+      <tbody>
+$cases
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

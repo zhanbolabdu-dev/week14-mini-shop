@@ -2,7 +2,9 @@
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
+from xml.etree.ElementTree import ParseError
 
+from qa import report_page
 from shop import order, page, search
 
 
@@ -22,6 +24,13 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(url.query).get('q', [''])[0]
         if url.path == '/':
             self.send(200, page(q), 'text/html; charset=utf-8')
+        elif url.path == '/qa':
+            try:
+                report = report_page()
+            except (OSError, ParseError, KeyError, ValueError):
+                self.send(503, 'Результаты работы №15 временно недоступны.', 'text/plain; charset=utf-8')
+            else:
+                self.send(200, report, 'text/html; charset=utf-8')
         elif url.path == '/api/products':
             self.send(200, search(q))
         else:
