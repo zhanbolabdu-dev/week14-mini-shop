@@ -1,0 +1,11 @@
+{
+  "endpoint": "GET /api/products",
+  "workers": 4,
+  "requests": 50,
+  "failures": 0,
+  "median_ms": 7.0,
+  "p95_ms": 8.42,
+  "max_ms": 9.57,
+  "requests_per_second": 549.98,
+  "p95_limit_ms": 1000
+}

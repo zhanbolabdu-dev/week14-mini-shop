@@ -1,0 +1,10 @@
+{
+  "demo_fail": false,
+  "stage_exit_codes": {
+    "build": 0,
+    "tests": 0,
+    "ast_analysis": 0,
+    "ruff": 0
+  },
+  "quality_gate_passed": true
+}

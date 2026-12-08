@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="7.098" timestamp="2026-12-08T16:46:44.280776+05:00" hostname="WIN-M2F2C5F7VVS"><testcase classname="tests.test_browser" name="test_18_browser_explains_empty_search" time="6.857"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Тауар табылмады.&quot;, exact=True) with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Тауар табылмады.&quot;, exact=True)&#10;&#10;Aria snapshot:&#10;- heading &quot;Mini Shop&quot; [level=1]&#10;- heading &quot;Тауарлар&quot; [level=2]&#10;- textbox &quot;Search&quot;: unknown&#10;- button &quot;Іздеу&quot;&#10;- list&#10;- heading &quot;Тапсырыс&quot; [level=2]&#10;- combobox:&#10;  - option &quot;Keyboard&quot; [selected]&#10;  - option &quot;Mouse&quot;&#10;[+4 more lines; full report in element text]">shop_url = 'http://127.0.0.1:49886'
+browser_page = &lt;Page url='http://127.0.0.1:49886/?q=unknown'&gt;
+
+    def test_18_browser_explains_empty_search(shop_url, browser_page):
+        browser_page.goto(shop_url)
+        browser_page.locator('#query').fill('unknown')
+        browser_page.locator('#search').click()
+
+        expect(browser_page.locator('#products li')).to_have_count(0)
+&gt;       expect(browser_page.get_by_text('Тауар табылмады.', exact=True)).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found
+E       Call log:
+E         - Expect "to_be_visible" get_by_text("Тауар табылмады.", exact=True) with timeout 5000ms
+E         - waiting for get_by_text("Тауар табылмады.", exact=True)
+E
+E       Aria snapshot:
+E       - heading "Mini Shop" [level=1]
+E       - heading "Тауарлар" [level=2]
+E       - textbox "Search": unknown
+E       - button "Іздеу"
+E       - list
+E       - heading "Тапсырыс" [level=2]
+E       - combobox:
+E         - option "Keyboard" [selected]
+E         - option "Mouse"
+E         - option "Monitor"
+E       - spinbutton: "1"
+E       - button "Есептеу"
+E       - paragraph
+
+tests\test_browser.py:25: AssertionError</failure></testcase></testsuite></testsuites>

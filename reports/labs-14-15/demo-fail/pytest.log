@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\user\Downloads\Week_14_Mini_Shop\week14
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 20 items
+
+tests/test_browser.py::test_17_browser_search_and_order PASSED           [  5%]
+tests/test_browser.py::test_18_browser_explains_empty_search PASSED      [ 10%]
+tests/test_http.py::test_10_api_catalogue PASSED                         [ 15%]
+tests/test_http.py::test_11_api_search PASSED                            [ 20%]
+tests/test_http.py::test_12_api_order_created PASSED                     [ 25%]
+tests/test_http.py::test_13_api_rejects_invalid_quantity PASSED          [ 30%]
+tests/test_http.py::test_14_api_rejects_invalid_body PASSED              [ 35%]
+tests/test_http.py::test_15_unknown_route_returns_404 PASSED             [ 40%]
+tests/test_http.py::test_16_form_calls_order_calculation PASSED          [ 45%]
+tests/test_http.py::test_19_security_response_headers PASSED             [ 50%]
+tests/test_performance.py::test_20_catalogue_latency_under_concurrent_requests PASSED [ 55%]
+tests/test_unit.py::test_01_catalogue PASSED                             [ 60%]
+tests/test_unit.py::test_02_search_case PASSED                           [ 65%]
+tests/test_unit.py::test_03_search_empty PASSED                          [ 70%]
+tests/test_unit.py::test_04_total FAILED                                 [ 75%]
+tests/test_unit.py::test_05_minimum PASSED                               [ 80%]
+tests/test_unit.py::test_06_maximum PASSED                               [ 85%]
+tests/test_unit.py::test_07_zero PASSED                                  [ 90%]
+tests/test_unit.py::test_08_unknown_product PASSED                       [ 95%]
+tests/test_unit.py::test_09_html_page PASSED                             [100%]
+
+================================== FAILURES ===================================
+________________________________ test_04_total ________________________________
+
+    def test_04_total():
+        expected = 10001 if os.getenv('DEMO_FAIL') == '1' else 10000
+>       assert order(2, 2)['total'] == expected
+E       assert 10000 == 10001
+
+tests\test_unit.py:22: AssertionError
+- generated xml file: C:\Users\user\Downloads\Week_14_Mini_Shop\week14\reports\current\demo-fail\junit.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+server.py      47      2    96%   58-59
+shop.py        15      0   100%
+-----------------------------------------
+TOTAL          62      2    97%
+Coverage XML written to file C:\Users\user\Downloads\Week_14_Mini_Shop\week14\reports\current\demo-fail\coverage.xml
+Required test coverage of 90% reached. Total coverage: 96.77%
+=========================== short test summary info ===========================
+FAILED tests/test_unit.py::test_04_total - assert 10000 == 10001
+======================== 1 failed, 19 passed in 2.55s =========================

@@ -1,6 +1,7 @@
 """Small, explicit AST analysis: syntax, unsafe calls, bare except, long functions."""
 import ast
 import json
+import sys
 from pathlib import Path
 
 issues = []
@@ -16,8 +17,9 @@ for path in [Path('shop.py'), Path('server.py')]:
             issue = 'Function longer than 50 lines'
         if issue:
             issues.append({'file': str(path), 'line': node.lineno, 'issue': issue})
-Path('reports').mkdir(exist_ok=True)
+report = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('reports/static.json')
+report.parent.mkdir(parents=True, exist_ok=True)
 result = {'files': 2, 'rules': 3, 'issues': issues}
-Path('reports/static.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
+report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(result, indent=2))
 raise SystemExit(bool(issues))
