@@ -1,0 +1,58 @@
+name: Mini Shop CI-CD
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      demo_fail:
+        description: 'Intentional test failure (for lab 14)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      DEMO_FAIL: ${{ inputs.demo_fail && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build
+        run: python -m compileall -q shop.py server.py
+      - name: Test and coverage
+        id: tests
+        continue-on-error: true
+        run: |
+          mkdir -p reports
+          python -m pytest --cov=shop --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=90 --junitxml=reports/junit.xml
+      - name: Static analysis
+        id: analysis
+        continue-on-error: true
+        run: |
+          python static_check.py
+          python -m ruff check shop.py server.py tests static_check.py --output-format=json > reports/ruff.json
+      - name: Quality Gate
+        if: always()
+        run: |
+          test '${{ steps.tests.outcome }}' = success
+          test '${{ steps.analysis.outcome }}' = success
+      - name: Test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
+      - name: Deploy (educational release package)
+        if: success() && github.event_name != 'pull_request'
+        run: python -m zipfile -c release.zip shop.py server.py
+      - name: Publish release artifact
+        if: success() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-shop-release
+          path: release.zip

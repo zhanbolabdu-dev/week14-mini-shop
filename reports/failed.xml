@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="9" time="0.146" timestamp="2026-12-08T07:08:44.153439+00:00" hostname="05a64051e528"><testcase classname="tests.test_unit" name="test_01_catalogue" time="0.041" /><testcase classname="tests.test_unit" name="test_02_search_case" time="0.001" /><testcase classname="tests.test_unit" name="test_03_search_empty" time="0.001" /><testcase classname="tests.test_unit" name="test_04_total" time="0.001"><failure message="assert 10000 == 10001">def test_04_total():
+        expected = 10001 if os.getenv('DEMO_FAIL') == '1' else 10000
+&gt;       assert order(2, 2)['total'] == expected
+E       assert 10000 == 10001
+
+tests/test_unit.py:20: AssertionError</failure></testcase><testcase classname="tests.test_unit" name="test_05_minimum" time="0.001" /><testcase classname="tests.test_unit" name="test_06_maximum" time="0.000" /><testcase classname="tests.test_unit" name="test_07_zero" time="0.001" /><testcase classname="tests.test_unit" name="test_08_unknown_product" time="0.000" /><testcase classname="tests.test_unit" name="test_09_html_page" time="0.000" /></testsuite></testsuites>

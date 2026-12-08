@@ -1,0 +1,22 @@
+...F.....                                                                [100%]
+=================================== FAILURES ===================================
+________________________________ test_04_total _________________________________
+
+    def test_04_total():
+        expected = 10001 if os.getenv('DEMO_FAIL') == '1' else 10000
+>       assert order(2, 2)['total'] == expected
+E       assert 10000 == 10001
+
+tests/test_unit.py:20: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss  Cover
+-----------------------------
+shop.py      14      0   100%
+-----------------------------
+TOTAL        14      0   100%
+Required test coverage of 90% reached. Total coverage: 100.00%
+=========================== short test summary info ============================
+FAILED tests/test_unit.py::test_04_total - assert 10000 == 10001
+1 failed, 8 passed in 0.14s
